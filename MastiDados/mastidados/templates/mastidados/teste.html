@@ -1,0 +1,89 @@
+
+
+        <!-- SEÇÃO REGISTRAR GASTO (Estilo Vermelho adaptado) -->
+        <section class="bg-green-50 p-6 rounded-3xl border border-red-200 mb-10 shadow-sm">
+            <div class="flex items-center gap-2 mb-6">
+                <span class="text-xl">📉</span>
+                <h2 class="text-lg font-bold text-red-800">Registrar Gasto</h2>
+            </div>
+            
+            <form action="/salvar-gasto/" method="POST" class="space-y-3">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-xs font-black text-red-700 uppercase mb-2 tracking-widest">Valor do Gasto (R$)</label>
+                    <input type="number" name="valor" step="0.01" placeholder="0,00" required
+                        class="w-full p-4 bg-white border-none rounded-2xl text-3xl font-black text-red-900 focus:ring-2 focus:ring-green-500 shadow-inner">
+                </div>
+                
+                <!-- Campo de Descrição -->
+                <div>
+                    <label class="block text-xs font-black text-red-700 uppercase mb-2 tracking-widest">Descrição / Detalhe</label>
+                    <input type="text" name="descricao" maxlength="30" placeholder="Ex: Manicure - Maria"  
+                        class="w-full p-3 bg-white border border-red-300 rounded-xl text-sm focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <!-- Categoria -->
+                <div>
+                    <label class="block text-xs font-semibold text-red-700 mb-1">Categoria</label>
+                    <select name="categoria" class="w-full p-3 bg-white border border-red-300 rounded-xl text-sm focus:ring-red-500">
+                        <option value="FIXO">Custo Fixo (Aluguel/MEI)</option>
+                        <option value="VARIAVEL">Variável (Insumos)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl transition duration-200 shadow-md">
+                    - Adicionar Gasto
+                </button>
+            </form>
+        </section>
+
+        <!-- LISTAGEM DE GASTOS RECENTES -->
+        <div class="space-y-2">
+            <h3 class="text-xs font-black text-gray-400 uppercase px-2">Últimos Gastos</h3>
+            {% for gasto in gastos %}
+            <div class="bg-white p-3 rounded-xl shadow-sm flex justify-between items-center border border-gray-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                    <div>
+                        <!-- Exibe a descrição se ela existir -->
+                        <p class="font-bold text-gray-800 text-sm">
+                            {% if gasto.descricao %}{{ gasto.descricao }}{% else %}Sem descrição{% endif %}
+                        </p>
+                        <p class="text-[10px] text-gray-400">
+                            R$ {{ gasto.valor }} • {{ gasto.data|date:"d/m" }} • {{ gasto.tipo_gasto }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-gray-400 text-xs py-2">Nenhum gasto hoje.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- MENU DE NAVEGAÇÃO INFERIOR (ESTILO PWA) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-4 flex justify-around items-center z-20 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
+    
+    <!-- REGISTROS - AZUL -->
+    <a href="/" class="flex flex-col items-center text-blue-600 hover:text-blue-800 transition">
+        <span class="text-2xl mb-1">➕</span>
+        <span class="text-sm font-black uppercase tracking-tighter">Registros</span>
+    </a>
+
+    <!-- PAINEL - VERDE -->
+    <a href="/painel/" class="flex flex-col items-center text-green-600 hover:text-green-800 transition">
+        <span class="text-2xl mb-1">🚦</span>
+        <span class="text-sm font-black uppercase tracking-tighter">Painel</span>
+    </a>
+
+    <!-- AJUSTES - CINZA -->
+    <a href="/config/" class="flex flex-col items-center text-gray-500 hover:text-gray-700 transition">
+        <span class="text-2xl mb-1">⚙️</span>
+        <span class="text-sm font-black uppercase tracking-tighter">Ajustes</span>
+    </a>
+
+</nav>
+
+</body>
+</html>

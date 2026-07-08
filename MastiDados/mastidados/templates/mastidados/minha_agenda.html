@@ -1,0 +1,142 @@
+{% extends 'mastidados/base.html' %}
+
+{% block content %}
+<header class="mb-8 mt-4 text-center">
+    <h1 class="text-4xl font-black tracking-tighter">
+        📅 <span class="text-blue-600">Minha</span> <span class="text">Agenda</span>
+    </h1>
+    <!-- Navegação entre Meses -->
+    <div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-2xl mt-4 border border-slate-800">
+        <a href="?mes={{ mes_ant }}&ano={{ ano_ant }}" class="text-white hover:text-green-500 p-2">
+            <i class="fas fa-chevron-left"></i>
+        </a>
+        <p class="text-sm text-white font-black uppercase tracking-widest">
+            {{ mes_nome }} de {{ ano }}
+        </p>
+        <a href="?mes={{ mes_prox }}&ano={{ ano_prox }}" class="text-white hover:text-green-500 p-2">
+            <i class="fas fa-chevron-right"></i>
+        </a>
+    </div>
+</header>
+
+<!-- GRID DO CALENDÁRIO [4] -->
+<section class="bg-slate-900/50 p-4 rounded-3xl border border-slate-800 shadow-2xl">
+    <div class="grid grid-cols-7 gap-2 mb-4 text-center">
+        {% for dia_semana in "DSTQQSS" %}
+            <span class="text-[10px] font-black text-gray-500 uppercase">{{ dia_semana }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="grid grid-cols-7 gap-2">
+        {% for semana in dias_calendario %}
+            {% for dia in semana %}
+                <a href="?dia={{ dia }}&mes={{ mes_atual }}&ano={{ ano }}" 
+                   class="aspect-square flex flex-col items-center justify-center rounded-xl 
+                   {% if dia == 0 %} pointer-events-none opacity-0 
+                   {% else %} bg-slate-800/40 border border-slate-700/50 hover:border-green-500 transition {% endif %}">
+                    <span class="text-xs font-bold {% if dia|stringformat:'s' == detalhes_dia.dia %} text-green-500 {% endif %}">
+                        {{ dia }}
+                    </span>
+                    <!-- Pontinhos sinalizadores [5] -->
+                    <div class="flex gap-1 mt-1">
+                        {% for ganho in ganhos %} {% if ganho.data.day == dia %}<div class="w-1 h-1 bg-green-500 rounded-full"></div>{% endif %} {% endfor %}
+                        {% for gasto in gastos %} {% if gasto.data.day == dia %}<div class="w-1 h-1 bg-red-500 rounded-full"></div>{% endif %} {% endfor %}
+                    </div>
+                </a>
+            {% endfor %}
+        {% endfor %}
+    </div>
+</section>
+
+<!-- LISTAGEM DE MOVIMENTAÇÕES (Aparece ao clicar em um dia) [6] -->
+{% if detalhes_dia %}
+    <section class="mt-8 space-y-4">
+        <h3 class="text-[12px] font-black uppercase text-gray-500 tracking-widest text-center">
+            Movimentações do dia {{ detalhes_dia.dia }}/{{ mes_atual }}/{{ ano }}
+        </h3>
+        <!-- Loops de ganhos e gastos aqui conforme seu código original -->
+    </section>
+{% endif %}
+
+<!-- LISTAGEM DE TRANSAÇÕES DO DIA (Aparece ao clicar) -->
+{% if detalhes_dia %}
+<section class="mt-8 space-y-4">
+    <h3 class="text-[12px] font-black uppercase text-gray-500 tracking-widest text-center">
+        Movimentações do dia {{ detalhes_dia.dia }}/{{ hoje|date:"m/y" }}
+    </h3>
+    
+    <!-- GANHOS DO DIA -->
+    {% for g in detalhes_dia.ganhos %}
+    <div class="bg-slate-900 border-l-4 border-green-500 p-4 rounded-r-xl flex justify-between items-center shadow-lg">
+        <div>
+            <span class="text-sm font-bold block text-white">{{ g.descricao }}</span>
+            <span class="text-xs text-green-500 font-black">R$ {{ g.valor }}</span>
+        </div>
+        
+        <!-- BOTÃO APAGAR COM CONFIRMAÇÃO -->
+        <a href="{% url 'excluir_ganho' g.id %}" 
+           onclick="return confirm('Apagar este registro permanentemente?')"
+           class="text-gray-600 hover:text-red-500 transition px-2">
+            <i class="fas fa-trash-alt"></i>
+        </a>
+    </div>
+    {% endfor %}
+
+    <!-- GASTOS DO DIA -->
+    {% for g in detalhes_dia.gastos %}
+    <div class="bg-slate-900 border-l-4 border-red-500 p-4 rounded-r-xl flex justify-between items-center shadow-lg">
+        <div>
+            <span class="text-sm font-bold block text-white">{{ g.descricao }}</span>
+            <span class="text-xs text-red-500 font-black">- R$ {{ g.valor }}</span>
+        </div>
+        
+        <a href="{% url 'excluir_gasto' g.id %}" 
+           onclick="return confirm('Apagar este gasto permanentemente?')"
+           class="text-gray-600 hover:text-red-500 transition px-2">
+            <i class="fas fa-trash-alt"></i>
+        </a>
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+<!-- LEGENDA MASTIGADA -->
+<div class="mt-6 flex justify-center gap-6 text-[10px] font-black uppercase tracking-widest text-gray-400">
+    <div class="flex items-center gap-2">
+        <div class="w-2 h-2 bg-green-500 rounded-full"></div> Ganhos
+    </div>
+    <div class="flex items-center gap-2">
+        <div class="w-2 h-2 bg-red-500 rounded-full"></div> Gastos
+    </div>
+</div>
+
+<!-- BOTÃO DE AÇÃO FUTURA -->
+<div class="mt-10 px-4">
+    <a href="{% url 'registros' %}" class="w-full bg-white text-slate-950 font-black py-4 rounded-2xl shadow-xl flex items-center justify-center gap-3 uppercase text-xs tracking-widest hover:bg-gray-200 transition">
+        <i class="fas fa-plus"></i> Agendar Novo Lançamento
+    </a>
+</div>
+
+<!-- MENU DE NAVEGAÇÃO INFERIOR (ESTILO PWA) -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-4 flex justify-around items-center z-20 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
+    
+        <!-- PAINEL - VERDE -->
+        <a href="{% url 'painel' %}" class="flex flex-col items-center text-green-600 hover:text-green-800 transition">
+            <span class="text-2xl mb-1">🚦</span>
+            <span class="text-sm font-black uppercase tracking-tighter">Painel</span>
+        </a>
+
+        <!-- REGISTROS - AZUL -->
+        <a href="{% url 'registros' %}" class="flex flex-col items-center text-blue-600 hover:text-blue-800 transition">
+            <span class="text-2xl mb-1">➕</span>
+            <span class="text-sm font-black uppercase tracking-tighter">Registros</span>
+        </a>
+
+        <!-- AJUSTES - CINZA -->
+        <a href="{% url 'ajustes' %}" class="flex flex-col items-center text-gray-500 hover:text-gray-700 transition">
+            <span class="text-2xl mb-1">⚙️</span>
+            <span class="text-sm font-black uppercase tracking-tighter">Ajustes</span>
+        </a>
+    </nav>
+
+{% endblock %}

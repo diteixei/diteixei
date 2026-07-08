@@ -1,0 +1,85 @@
+{% extends 'mastidados/base.html' %}
+{% block content %}
+
+<!-- FUNDO PRETO DA PÁGINA -->
+<div class="min-h-screen bg-slate-950 p-6 flex flex-col items-center justify-center">
+    
+    <header class="mb-8 text-center">
+        <h1 class="text-5xl font-black tracking-tighter leading-none text-white">
+            🚦<span class="text-blue-600">Masti</span>Dados
+        </h1>
+        <h2 class="text-xl font-black tracking-tighter mt-3 text-white">
+            Configure seu Negócio!
+        </h2>
+        <p class="text-[12px] text-blue-400 font-bold uppercase tracking-widest mt-2">
+            Leva menos de 1 minuto
+        </p>
+    </header>
+
+    <!-- FORMULÁRIO COM LÓGICA DE FRICÇÃO ZERO -->
+    <form method="POST" action="{% url 'onboarding' %}" class="w-full max-w-md space-y-5">
+        {% csrf_token %}
+        
+        <!-- SEÇÃO: DADOS DE ACESSO -->
+        <div class="space-y-3">
+            <input type="text" name="nome_completo" placeholder="Nome Completo" required 
+                   class="w-full p-4 bg-white text-slate-900 rounded-2xl font-bold placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 shadow-lg">
+            
+            <div class="grid grid-cols-2 gap-3">
+                <input type="text" name="username" placeholder="Usuário" required 
+                       class="w-full p-4 bg-white text-slate-900 rounded-2xl font-bold placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 shadow-lg">
+                
+                <input type="password" name="password" placeholder="Senha" required 
+                       class="w-full p-4 bg-white text-slate-900 rounded-2xl font-bold placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 shadow-lg">
+            </div>
+
+            <input type="email" name="email" placeholder="E-mail (Opcional)" 
+                   class="w-full p-4 bg-white text-slate-900 rounded-2xl font-bold placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 shadow-lg">
+            
+            <input type="text" name="telefone" placeholder="WhatsApp (com DDD)" required 
+                   class="w-full p-4 bg-white text-slate-900 rounded-2xl font-bold placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 shadow-lg">
+        </div>
+
+        <!-- SEÇÃO: RAMO (Sincronizado com a View) -->
+        <div class="bg-slate-900/50 p-6 rounded-3xl border border-slate-800">
+            <label class="block text-[10px] font-black text-white-400 uppercase tracking-widest mb-4 text-center">Qual seu ramo principal?</label>
+            <div class="grid grid-cols-2 gap-4">
+                <label class="relative cursor-pointer">
+                    <input type="radio" name="ramo_atuacao" value="SERVICO" class="peer sr-only" required>
+                    <div class="border-2 border-slate-800 rounded-2xl p-4 text-center transition peer-checked:border-green-500 peer-checked:bg-green-500/10 hover:border-slate-700">
+                        <span class="block text-2xl mb-1">🛠️</span>
+                        <span class="text-[10px] font-black uppercase text-gray-400 peer-checked:text-white">Serviços</span>
+                    </div>
+                </label>
+
+                <label class="relative cursor-pointer">
+                    <input type="radio" name="ramo_atuacao" value="PRODUTO" class="peer sr-only">
+                    <div class="border-2 border-slate-800 rounded-2xl p-4 text-center transition peer-checked:border-green-500 peer-checked:bg-green-500/10 hover:border-slate-700">
+                        <span class="block text-2xl mb-1">📦</span>
+                        <span class="text-[10px] font-black uppercase text-gray-400 peer-checked:text-white">Produtos</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- 2. META DE SOBREVIVÊNCIA -->
+        <div>
+            <label class="block text-xs font-black text-white-900 uppercase tracking-widest mb-2 text-center">Meta de Sobrevivência (Mensal)</label>
+            <input type="number" name="meta" placeholder="R$ 0,00" required 
+                class="w-full p-4 bg-gray-50 border-none rounded-2xl text-2xl font-black text-green-700 text-center focus:ring-2 focus:ring-green-500 shadow-inner">
+        </div>
+
+        <!-- 3. RETROATIVO (Quick-Win) -->
+        <div class="bg-blue-50 p-5 rounded-2xl border border-blue-100">
+            <label class="block text-xs font-black text-blue-700 uppercase tracking-widest mb-2 text-center">Faturamento do mês passado (Aprox.)</label>
+            <input type="number" name="faturamento_passado" placeholder="R$ 0,00" 
+                class="w-full p-4 bg-white border-none rounded-xl text-lg font-bold text-blue-900 text-center focus:ring-2 focus:ring-blue-500">
+            <p class="text-[13px] text-blue-400 mt-2 text-center italic">Isso ativa seu semáforo agora! 🚀</p>
+        </div>
+
+        <button type="submit" class="w-full bg-green-600 text-white font-black py-4 rounded-2xl shadow-lg hover:bg-green-700 transition uppercase text-xs tracking-widest">
+            CONCLUIR CONFIGURAÇÃO 🚦
+        </button>
+    </form>
+</div>
+{% endblock %}

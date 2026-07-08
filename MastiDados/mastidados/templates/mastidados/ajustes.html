@@ -1,0 +1,96 @@
+{% extends 'mastidados/base.html' %}
+
+{% block content %}
+<header class="mb-8 mt-4">
+    <h1 class="text-4xl font-black tracking-tighter">
+        <i class="fa-solid fa-screwdriver-wrench" style="color: rgb(112, 123, 141);"></i> <span class="text-blue-600">Ajustes</span> do Perfil
+    </h1>
+    <p class="text-sm text-white-400 font-medium mt-1 text-center">
+        Mantenha sua meta e ramo sempre calibrados.
+    </p>
+</header>
+
+    <section class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+        <form action="{% url 'ajustes' %}" method="POST" class="space-y-6">
+            {% csrf_token %}
+            
+            <!-- CAMPO DE NOME (Corrige o IntegrityError) -->
+            <div>
+                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Como quer ser chamado?</label>
+                <input type="text" name="nome" value="{{ request.user.first_name }}" placeholder="Seu nome"
+                    class="w-full p-4 bg-gray-50 border-none rounded-2xl text-lg font-bold text-gray-700 focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <!-- PERGUNTA 1: RAMO -->
+            <div>
+                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Seu ramo principal?</label>
+                <select name="ramo" class="w-full p-4 bg-gray-50 border-none rounded-2xl text-sm font-bold text-gray-700 focus:ring-2 focus:ring-blue-500">
+                    <option value="SERVICO" {% if perfil.ramo_atuacao == 'SERVICO' %}selected{% endif %}>Presto Serviços / Autônomo</option>
+                    <option value="COMERCIO" {% if perfil.ramo_atuacao == 'COMERCIO' %}selected{% endif %}>Vendo Produtos / Comércio</option>
+                </select>
+            </div>
+
+            <!-- PERGUNTA 2: META (Inteligência Ativa) -->
+            <div>
+                <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Meta de Sobrevivência (R$)</label>
+                <input type="number" name="meta" step="0.01" value="{{ perfil.meta_faturamento }}" required
+                    class="w-full p-4 bg-gray-50 border-none rounded-2xl text-2xl font-black text-gray-700 focus:ring-2 focus:ring-blue-500">
+                <p class="text-[15px] text-gray-500 mt-2 italic">Este valor define as cores do seu Semáforo</p>
+            </div>
+
+            <!-- EXIBIÇÃO DO PLANO ATUAL -->
+            <div class="pt-4 border-t border-gray-50 flex items-center justify-between">
+                <p class="text-[10px] font-black text-gray-400 uppercase">Seu Plano Atual</p>
+                <span class="bg-blue-100 text-blue-700 text-[10px] font-black px-3 py-1 rounded-full uppercase">
+                    {{ perfil.plano }}
+                </span>
+            </div>
+
+            <button type="submit" class="w-full bg-gray-800 hover:bg-black text-white font-black py-4 rounded-2xl shadow-lg transition uppercase text-xs tracking-widest">
+                Salvar Configurações
+            </button>
+        </form>
+    </section>
+
+        <!-- BOTÃO DE AGENDA -->
+        <div class="mt-12 text-center px-8">    
+            <a href="{% url 'minha_agenda' %}" class="w-full max-w-xs mx-auto bg-yellow-400 text-slate-950 font-black py-3 rounded-2xl shadow-xl shadow-yellow-500/10 hover:bg-yellow-500 transition flex items-center justify-center gap-2 uppercase text-xs tracking-widest">
+                <i class="fas fa-calendar-alt text-lg text-slate-950"></i>
+                <span class="text-[12px] uppercase tracking-tighter">Minha Agenda</span>
+            </a>
+        </div>
+
+        <!-- BOTÃO DE LOGOUT DESTACADO (Fundo Branco, Texto Vermelho) -->
+        <div class="mt-12 text-center px-8">
+            <form action="{% url 'logout' %}" method="post" class="w-full max-w-xs mx-auto">
+                {% csrf_token %}
+                <button type="submit" 
+                        class="w-full bg-white text-red-600 font-black py-4 rounded-2xl shadow-xl hover:bg-red-200 transition flex items-center justify-center gap-3 uppercase text-xs tracking-widest border-2 border-transparent active:scale-95">
+                    <i class="fas fa-sign-out-alt"></i> SAIR DA CONTA
+                </button>
+            </form>
+        </div>
+
+<!-- MENU DE NAVEGAÇÃO INFERIOR (ESTILO PWA) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-4 flex justify-around items-center z-20 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
+   
+    <!-- PAINEL - VERDE -->
+    <a href="{% url 'painel' %}" class="flex flex-col items-center text-green-600 hover:text-green-800 transition">
+        <span class="text-2xl mb-1">🚦</span>
+        <span class="text-sm font-black uppercase tracking-tighter">Painel</span>
+    </a>
+
+    <!-- REGISTROS - AZUL -->
+    <a href="{% url 'registros' %}" class="flex flex-col items-center text-blue-600 hover:text-blue-800 transition">
+        <span class="text-2xl mb-1">➕</span>
+        <span class="text-sm font-black uppercase tracking-tighter">Registros</span>
+    </a>
+
+    <!-- AJUSTES - CINZA -->
+    <a href="{% url 'ajustes' %}" class="flex flex-col items-center text-gray-500 hover:text-gray-700 transition">
+        <span class="text-2xl mb-1">⚙️</span>
+        <span class="text-sm font-black uppercase tracking-tighter">Ajustes</span>
+    </a>
+</nav>
+
+{% endblock %}
