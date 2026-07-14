@@ -7,17 +7,19 @@ class PerfilEmpreendedor(models.Model):
     SETORES = [('SERVICO', 'Serviços'), ('COMERCIO', 'Comércio')]
     
     usuario = models.OneToOneField(User, on_delete=models.CASCADE)
-    telefone = models.CharField(max_length=15, blank=True) # Corrigido de max_digits para max_length
+    telefone = models.CharField(max_length=15, blank=True)
     ramo_atuacao = models.CharField(max_length=30, choices=SETORES)
-    meta_faturamento = models.DecimalField(max_digits=10, decimal_places=2)
     plano = models.CharField(max_length=20, choices=PLANOS, default='PADRAO')
+    meta_sobrevivencia = models.DecimalField(max_digits=10, decimal_places=2)
+    faturamento_mes_passado = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    modo_privacidade = models.BooleanField(default=False)
 
 # Tabela de Entradas de Caixa
 class Ganho(models.Model):
     MEIOS_PAGAMENTO = [('PIX', 'PIX'), ('CARTAO', 'Cartão'), ('DINHEIRO', 'Dinheiro'), ('CREDITO', 'Crédito'),]
     
     usuario = models.ForeignKey(User, on_delete=models.CASCADE)
-    data = models.DateField()
+    data_ganho = models.DateField()
     valor = models.DecimalField(max_digits=10, decimal_places=2)
     categoria = models.CharField(max_length=100) # Ex: Manicure, Troca de óleo
     meio_pagamento = models.CharField(max_length=20, choices=MEIOS_PAGAMENTO)
@@ -28,7 +30,7 @@ class Gasto(models.Model):
     TIPOS = [('FIXO', 'Fixo (Aluguel/MEI)'), ('VARIAVEL', 'Variável (Insumos/Peças)')]
     
     usuario = models.ForeignKey(User, on_delete=models.CASCADE)
-    data = models.DateField()
+    data_gasto = models.DateField()
     valor = models.DecimalField(max_digits=10, decimal_places=2)
     tipo_gasto = models.CharField(max_length=20, choices=TIPOS)
     descricao = models.TextField(blank=True, null=False)

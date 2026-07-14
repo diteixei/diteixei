@@ -31,14 +31,14 @@ def calcular_investimento(request):
     # Soma ganhos e gastos do mês anterior para gerar a sugestão automática
     ganhos_passados = float(Ganho.objects.filter(
         usuario=request.user, 
-        data__month=ultimo_dia_mes_passado.month,
-        data__year=ultimo_dia_mes_passado.year
+        data_ganho__month=ultimo_dia_mes_passado.month,
+        data_ganho__year=ultimo_dia_mes_passado.year
     ).aggregate(Sum('valor'))['valor__sum'] or 0)
     
     gastos_passados = float(Gasto.objects.filter(
         usuario=request.user, 
-        data__month=ultimo_dia_mes_passado.month,
-        data__year=ultimo_dia_mes_passado.year
+        data_gasto__month=ultimo_dia_mes_passado.month,
+        data_gasto__year=ultimo_dia_mes_passado.year
     ).aggregate(Sum('valor'))['valor__sum'] or 0)
     
     lucro_sugerido = ganhos_passados - gastos_passados
@@ -158,7 +158,7 @@ def simular_crescimento(request):
 
     # Algoritmo de Identificação do Serviço que mais fatura
     servico_mais_vendido = Ganho.objects.filter(
-        usuario=request.user, data__month=mes_passado, data__year=ano_passado
+        usuario=request.user, data_ganho__month=mes_passado, data_ganho__year=ano_passado
     ).values('categoria').annotate(
         total_vendas=Count('id'), 
         faturamento_total=Sum('valor')
@@ -168,11 +168,11 @@ def simular_crescimento(request):
 
     # --- 2. BUSCA O LUCRO PASSADO E VALIDA LIMITES ---
     ganhos_passados = float(Ganho.objects.filter(
-        usuario=request.user, data__month=mes_passado, data__year=ano_passado
+        usuario=request.user, data_ganho__month=mes_passado, data_ganho__year=ano_passado
     ).aggregate(Sum('valor'))['valor__sum'] or 0)
     
     gastos_passados = float(Gasto.objects.filter(
-        usuario=request.user, data__month=mes_passado, data__year=ano_passado
+        usuario=request.user, data_gasto__month=mes_passado, data_gasto__year=ano_passado
     ).aggregate(Sum('valor'))['valor__sum'] or 0)
     
     lucro_sugerido = ganhos_passados - gastos_passados
@@ -214,7 +214,7 @@ def simular_crescimento(request):
             msg_insight = f"Trabalhando {valor_simulado}h extras, você ganha R$ {ganho_extra:,.2f} a mais."
             
             # Pega a meta de lucro desejada que o usuário informou (ou usa a meta base do perfil)
-            meta_lucro_desejado = float(request.POST.get('meta_prolabore_objetivo') or perfil.meta_faturamento)
+            meta_lucro_desejado = float(request.POST.get('meta_prolabore_objetivo') or perfil.meta_sobrevivencia)
             lucro_atual = ganhos_passados - gastos_passados # Faturamento Real Líquido
 
             # Identifica o "Gap" de Riqueza
@@ -263,12 +263,12 @@ def simular_crescimento(request):
             
         # 1. Busca todos os ganhos do mês passado para calcular o faturamento total
         total_mensal = float(Ganho.objects.filter(
-            usuario=request.user, data__month=mes_passado, data__year=ano_passado
+            usuario=request.user, data_ganho__month=mes_passado, data_ganho__year=ano_passado
         ).aggregate(Sum('valor'))['valor__sum'] or 0)
 
         # 2. Refinamento do Algoritmo: Identificação e Peso do Estrela
         servico_mais_vendido = Ganho.objects.filter(
-            usuario=request.user, data__month=mes_passado, data__year=ano_passado
+            usuario=request.user, data_ganho__month=mes_passado, data_ganho__year=ano_passado
         ).values('categoria').annotate(
             total_vendas=Count('id'), 
             faturamento_estrela=Sum('valor')
@@ -324,19 +324,27 @@ def simular_crescimento(request):
         
     return render(request, 'mastidados/simular_crescimento.html', context)
 
-@login_required # Garante que apenas o usuário logado veja seus dados
+@login_required
 def registros(request):
     hoje = date.today()
     perfil = PerfilEmpreendedor.objects.get(usuario=request.user)
     
-    # Validação e Implementação do Autocomplete (Datalist):
-    # Limitando aos 5 itens mais frequentes ou recentes para não poluir
+     # Validação e Implementação do Autocomplete (Datalist):
+    # Trará os 5 itens mais frequentes ou recentes para não poluir a tela
     sugestoes_ganhos = Ganho.objects.filter(usuario=request.user).values_list('descricao', flat=True).distinct()[:5]
     sugestoes_gastos = Gasto.objects.filter(usuario=request.user).values_list('descricao', flat=True).distinct()[:5]
     
-     # 1. QUERYSET COMPLETO: Necessário para os cálculos do gráfico e totais
-    ganhos_base = Ganho.objects.filter(usuario=request.user, data__month=hoje.month, data__year=hoje.year)
-    gastos_base = Gasto.objects.filter(usuario=request.user, data__month=hoje.month, data__year=hoje.year)
+    # BUSCA USANDO OS NOMES REAIS DO MODELS.PY
+    ganhos_base = Ganho.objects.filter(
+        usuario=request.user, 
+        data_ganho__month=hoje.month, 
+        data_ganho__year=hoje.year
+    )
+    gastos_base = Gasto.objects.filter(
+        usuario=request.user, 
+        data_gasto__month=hoje.month, 
+        data_gasto__year=hoje.year
+    )
     
     # 2. CÁLCULOS (Usam a base completa do mês)
     total_ganhos = float(ganhos_base.aggregate(Sum('valor'))['valor__sum'] or 0)
@@ -357,9 +365,9 @@ def registros(request):
         status = "Vazio"
         dica = "Seu Semáforo está apagado. Que tal começar a registrar agora?"
         cor_box = "bg-gray-800 border-gray-600"
-    elif saldo_real >= perfil.meta_faturamento:
+    elif saldo_real >= perfil.meta_sobrevivencia:
         status = "Verde"
-        dica = f"Parabéns! Sua meta de R$ {perfil.meta_faturamento} foi batida e sua margem de lucro está preservada!"
+        dica = f"Parabéns! Sua meta de R$ {perfil.meta_sobrevivencia} foi batida e sua margem de lucro está preservada!"
         cor_box = "bg-green-900/30 border-green-500"
     elif saldo_real > 0:
         status = "Amarelo"
@@ -391,25 +399,34 @@ def salvar_ganho(request):
         valor = request.POST.get('valor')
         descricao = request.POST.get('descricao') or "Venda/Serviço"
         pagamento = request.POST.get('pagamento')
-        data_input = request.POST.get('data')
+        
+        # Captura o dado do formulário (Verifique se no HTML o name é 'data' ou 'data_ganho')
+        data_input = request.POST.get('data') or request.POST.get('data_ganho')
 
-        # Lógica Fricção Zero: se vazio, usa hoje
+        # Lógica Fricção Zero: se o usuário não preencheu, usamos HOJE
         data_final = data_input if data_input else date.today()
 
-        Ganho.objects.create(
-            usuario=request.user,
-            valor=valor,
-            descricao=descricao,
-            meio_pagamento=pagamento,
-            data=data_final
-        )
-        return redirect('registros')
+        try:
+            Ganho.objects.create(
+                usuario=request.user,
+                valor=valor,
+                descricao=descricao,
+                meio_pagamento=pagamento,
+                data_ganho=data_final, # Nome correto da coluna no models.py
+                categoria="Venda" # Garante que o campo categoria não fique nulo
+            )
+            messages.success(request, "✅ Venda registrada com sucesso!")
+            return redirect('registros')
+        except Exception as e:
+            print(f"ERRO AO SALVAR GANHO: {e}")
+            messages.error(request, "🚑 Erro ao salvar o registro. Verifique a data.")
+            return redirect('registros')
 
 @login_required
 def excluir_ganho(request, id):
     ganho = get_object_or_404(Ganho, id=id, usuario=request.user)
     # Redireciona para a agenda mantendo o contexto do dia [CONV]
-    dia_clicado = ganho.data.day 
+    dia_clicado = ganho.data_ganho.day 
     ganho.delete()
     return redirect(f'/agenda/?dia={dia_clicado}')
     
@@ -418,84 +435,83 @@ def salvar_gasto(request):
     if request.method == 'POST':
         valor = request.POST.get('valor')
         descricao_manual = request.POST.get('descricao') or "Gasto Geral"
-        categoria = request.POST.get('categoria') 
+        categoria = request.POST.get('categoria')
         data_input = request.POST.get('data')
-
         data_final = data_input if data_input else date.today()
+        
+         # 1. Garante a captura da CATEGORIA (Fixo/Variável)
+        categoria = request.POST.get('categoria')
+        
+        # 2. Garante a captura da DATA (Lógica Fricção Zero)
+        data_input = request.POST.get('data') # Captura o que vem do HTML
+        data_final = data_input if data_input else date.today() # Lógica de segurança
 
-        Gasto.objects.create(
-            usuario=request.user,
-            valor=valor,
-            descricao=descricao_manual,
-            tipo_gasto=categoria,
-            data=data_final 
-        )
-        return redirect('registros')
+        try:
+            Gasto.objects.create(
+                usuario=request.user,
+                valor=valor,
+                descricao=descricao_manual,
+                tipo_gasto=categoria, # Pegamos o valor da variável 'categoria' e salvamos na coluna 'tipo_gasto'
+                data_gasto=data_final
+            )
+            messages.success(request, "✅ Gasto registrado com sucesso!")
+            
+            return redirect('registros')
+        except Exception as e:
+            print(f"ERRO AO SALVAR GASTO: {e}")
+            messages.error(request, "🚑 Erro ao salvar o registro. Verifique os ddos.")
+            return redirect('registros')
 
 @login_required
 def excluir_gasto(request, id):
+    # Busca o gasto garantindo que pertence ao usuário (Segurança)
     gasto = get_object_or_404(Gasto, id=id, usuario=request.user)
-    dia_clicado = gasto.data.day
+    
+    # CORREÇÃO: O campo no models.py é data_gasto, não apenas 'data'
+    dia_clicado = gasto.data_gasto.day 
+    
     gasto.delete()
+    messages.success(request, "Registro removido.")
     return redirect(f'/agenda/?dia={dia_clicado}')
 
 @login_required
 def painel(request):
-    try:
-        perfil = PerfilEmpreendedor.objects.get(usuario=request.user)
-    except PerfilEmpreendedor.DoesNotExist:
-        # Se o investidor logar e não tiver perfil, vai direto para configurar
-        return redirect('onboarding') 
-    
+    perfil = PerfilEmpreendedor.objects.get(usuario=request.user)
     hoje = date.today()
-    
-    # Tenta buscar o perfil. Se não existir, evita o erro e usa valores padrão
-    try:
-        perfil = PerfilEmpreendedor.objects.get(usuario=request.user)
-        meta = perfil.meta_faturamento
-    except PerfilEmpreendedor.DoesNotExist:
-        # Se não houver perfil, redireciona para onboarding ou define meta 0
-        return redirect('ajustes') 
 
-    # 1. Cálculos base (precisam estar ANTES do if/else)
-    ganhos_mes = Ganho.objects.filter(usuario=request.user, data__month=hoje.month, data__year=hoje.year)
-    gastos_mes = Gasto.objects.filter(usuario=request.user, data__month=hoje.month, data__year=hoje.year)
-    
-    total_ganhos = ganhos_mes.aggregate(Sum('valor'))['valor__sum'] or 0
-    total_gastos = gastos_mes.aggregate(Sum('valor'))['valor__sum'] or 0
-    saldo_real = total_ganhos - total_gastos
+    # Busca valores REAIS lançados no mês
+    ganhos_reais = Ganho.objects.filter(usuario=request.user, data_ganho__month=hoje.month).aggregate(Sum('valor'))['valor__sum'] or 0
+    gastos_reais = Gasto.objects.filter(usuario=request.user, data_gasto__month=hoje.month).aggregate(Sum('valor'))['valor__sum'] or 0
 
-    # 2. Cálculo do progresso dinâmico
-    progresso = (saldo_real / meta * 100) if meta > 0 else 0
-
-    # 3. Lógica do Semáforo
-    if saldo_real <= 0:
-        status_label = "RISCO"
-        cor_hex = "bg-red-600"
-        mensagem = "Alerta Crítico: Suas despesas superaram os ganhos. Evite novos gastos hoje."
-    elif progresso < 50:
-        status_label = "EM ROTA"
-        cor_hex = "bg-yellow-400"
-        mensagem = "Você já cobriu os custos, mas ainda está longe da sua meta de lucro."
-    elif progresso < 100:
-        status_label = "SAUDÁVEL"
-        cor_hex = "bg-yellow-700"
-        mensagem = f"Ótimo ritmo! Você já atingiu {progresso:.0f}% do seu objetivo financeiro."
+    # Lógica de Inteligência Ativa: Se não há dados reais, usa a base do mês passado para o gráfico
+    if ganhos_reais == 0:
+        ganho_exibicao = perfil.faturamento_mes_passado # Usa a variável detalhada
+        status_dados = "estimado"
     else:
-        status_label = "LUCRO"
-        cor_hex = "bg-green-600"
-        mensagem = f"Parabéns! Sua meta de R$ {meta} foi superada. Sua margem está preservada!"
+        ganho_exibicao = ganhos_reais
+        status_dados = "real"
 
-    contexto = {
-    'status': status_label,
-    'cor_hex': cor_hex,
-    'mensagem': mensagem,
-    'total_ganhos': total_ganhos,
-    'total_gastos': total_gastos,
-    'saldo': saldo_real,  # Alterado de saldo_real para saldo
-    'meta': meta,        # Certifique-se de que esta linha existe!
+    context = {
+        'total_ganhos': ganho_exibicao,
+        'total_gastos': gastos_reais,
+        'status_dados': status_dados,
+        'perfil': perfil,
     }
-    return render(request, 'mastidados/painel.html', contexto)
+    return render(request, 'mastidados/painel.html', context)
+
+@login_required
+@transaction.atomic
+def alternar_privacidade(request):
+    perfil = get_object_or_404(PerfilEmpreendedor, usuario=request.user)
+    
+    if request.method == 'POST':
+        perfil.modo_privacidade = not perfil.modo_privacidade
+        perfil.save()
+        messages.success(request, "Configuração de privacidade atualizada!")
+        return redirect('painel') # Redireciona usando o NOME da rota [1]
+    
+    # Se alguém tentar acessar via GET, apenas volta para o painel com segurança
+    return redirect('painel')
 
 @login_required
 def ajustes(request):
@@ -503,7 +519,7 @@ def ajustes(request):
     
     if request.method == 'POST':
         # Captura os dados usando os nomes exatos do seu HTML
-        perfil.meta_faturamento = float(request.POST.get('meta') or perfil.meta_faturamento)
+        perfil.meta_sobrevivencia = float(request.POST.get('meta') or perfil.meta_sobrevivencia)
         perfil.ramo_atuacao = request.POST.get('ramo')
         
         # Só atualiza o nome se o campo existir no formulário
@@ -524,8 +540,8 @@ def gerar_resumo_pdf(request):
     
     # 1. COLETA E PREPARAÇÃO DE DADOS
     perfil = PerfilEmpreendedor.objects.get(usuario=request.user)
-    todos_ganhos = Ganho.objects.filter(usuario=request.user, data__gte=primeiro_dia_mes).order_by('data')
-    todos_gastos = Gasto.objects.filter(usuario=request.user, data__gte=primeiro_dia_mes).order_by('data')
+    todos_ganhos = Ganho.objects.filter(usuario=request.user, data_ganho__gte=primeiro_dia_mes).order_by('data_ganho')
+    todos_gastos = Gasto.objects.filter(usuario=request.user, data_gasto__gte=primeiro_dia_mes).order_by('data_gasto')
     
     val_ganhos_atual = float(todos_ganhos.aggregate(Sum('valor'))['valor__sum'] or 0)
     val_gastos_atual = float(todos_gastos.aggregate(Sum('valor'))['valor__sum'] or 0)
@@ -534,35 +550,35 @@ def gerar_resumo_pdf(request):
     # Filtro cirúrgico: apenas movimentações deste mês e ano
     todos_ganhos = Ganho.objects.filter(
         usuario=request.user, 
-        data__month=hoje.month, 
-        data__year=hoje.year
-    ).order_by('data')
+        data_ganho__month=hoje.month, 
+        data_ganho__year=hoje.year
+    ).order_by('data_ganho')
 
     todos_gastos = Gasto.objects.filter(
         usuario=request.user, 
-        data__month=hoje.month, 
-        data__year=hoje.year
-    ).order_by('data')
+        data_gasto__month=hoje.month, 
+        data_gasto__year=hoje.year
+    ).order_by('data_gasto')
 
     # Dados Comparativo Mês Anterior (Gráfico 1)
     u_dia_p = primeiro_dia_mes - timedelta(days=1)
     p_dia_p = u_dia_p.replace(day=1)
-    val_gan_p = float(Ganho.objects.filter(usuario=request.user, data__range=[p_dia_p, u_dia_p]).aggregate(Sum('valor'))['valor__sum'] or 0)
-    val_gas_p = float(Gasto.objects.filter(usuario=request.user, data__range=[p_dia_p, u_dia_p]).aggregate(Sum('valor'))['valor__sum'] or 0)
+    val_gan_p = float(Ganho.objects.filter(usuario=request.user, data_ganho__range=[p_dia_p, u_dia_p]).aggregate(Sum('valor'))['valor__sum'] or 0)
+    val_gas_p = float(Gasto.objects.filter(usuario=request.user, data_gasto__range=[p_dia_p, u_dia_p]).aggregate(Sum('valor'))['valor__sum'] or 0)
 
     # Lógica de Tendência e Previsão (Gráfico 2)
     tend_gan, tend_gas, meses_id = [], [], []
     for i in range(2, -1, -1):
         ini = (primeiro_dia_mes - timedelta(days=i*30)).replace(day=1)
         fim = (ini + timedelta(days=32)).replace(day=1) - timedelta(days=1)
-        tend_gan.append(float(Ganho.objects.filter(usuario=request.user, data__range=[ini, fim]).aggregate(Sum('valor'))['valor__sum'] or 0))
-        tend_gas.append(float(Gasto.objects.filter(usuario=request.user, data__range=[ini, fim]).aggregate(Sum('valor'))['valor__sum'] or 0))
+        tend_gan.append(float(Ganho.objects.filter(usuario=request.user, data_ganho__range=[ini, fim]).aggregate(Sum('valor'))['valor__sum'] or 0))
+        tend_gas.append(float(Gasto.objects.filter(usuario=request.user, data_gasto__range=[ini, fim]).aggregate(Sum('valor'))['valor__sum'] or 0))
         meses_id.append(ini.strftime('%b'))
 
     # Previsão: Crescimento linear nos ganhos e Redução de 20% nos gastos
     prev_gan = tend_gan[-1] * 1.1 if len(tend_gan) < 2 else tend_gan[-1] + (tend_gan[-1] - tend_gan[-2])
     tend_gan.append(max(prev_gan, 0))
-    tend_gas.append(tend_gas[-1] * 0.8) # Redução estratégica solicitada
+    tend_gas.append(tend_gas[-1] * 0.8)
     meses_id.append("Prev.")
 
     # 2. CONSTRUÇÃO DO PDF
@@ -584,14 +600,14 @@ def gerar_resumo_pdf(request):
     p.drawString(50, y, f"Faturamento Bruto: R$ {val_ganhos_atual:,.2f}"); y -= 15
     p.setFont("Helvetica", 8); p.setFillColor("black")
     for i, g in enumerate(todos_ganhos[:6], 1): 
-        p.drawString(70, y, f"{i}. {g.data.strftime('%d/%m')} - {g.descricao or 'Venda'}: R$ {g.valor}"); y -= 10
+        p.drawString(70, y, f"{i}. {g.data_ganho.strftime('%d/%m')} - {g.descricao or 'Venda'}: R$ {g.valor}"); y -= 10
     
     y -= 10
     p.setFont("Helvetica-Bold", 11); p.setFillColorRGB(0.7, 0.1, 0.1)
     p.drawString(50, y, f"Despesas Totais: -R$ {val_gastos_atual:,.2f}"); y -= 15
     p.setFont("Helvetica", 8); p.setFillColor("black")
     for i, gs in enumerate(todos_gastos[:6], 1):
-        p.drawString(70, y, f"{i}. {gs.data.strftime('%d/%m')} - {gs.descricao or 'Gasto'}: R$ {gs.valor}"); y -= 10
+        p.drawString(70, y, f"{i}. {gs.data_gasto.strftime('%d/%m')} - {gs.descricao or 'Gasto'}: R$ {gs.valor}"); y -= 10
 
     # Lucro Líquido
     y -= 35
@@ -690,31 +706,37 @@ def index(request):
 
 def onboarding(request):
     if request.method == 'POST':
-        # 1. Coleta os dados (AJUSTADO PARA O SEU HTML)
+        # LINHAS PARA DIAGNÓSTICO:
+        print("--- DADOS RECEBIDOS DO FORMULÁRIO ---")
+        print(request.POST)
+        # 1. Coleta os dados EXATAMENTE como estão no seu Log (QueryDict)
         username = request.POST.get('username')
         senha = request.POST.get('password')
         nome_completo = request.POST.get('nome_completo', '')
         email = request.POST.get('email')
         ramo = request.POST.get('ramo_atuacao')
-        meta = request.POST.get('meta') # MUDADO: No HTML está 'name="meta"'
-        fat_passado = request.POST.get('faturamento_passado')
+        
+        # Nomes de campos do HTML conforme seu log
+        meta_financeira = request.POST.get('meta') 
+        faturamento_passado_val = request.POST.get('faturamento_passado') or 0
 
-        # Validação Crítica
-        if not all([username, senha, meta]):
-            messages.error(request, "Preencha o usuário, senha e sua meta de sobrevivência.")
+        # Validação Crítica de Segurança
+        if not all([username, senha, meta_financeira]):
+            messages.error(request, "⚠️ Preencha usuário, senha e meta de sobrevivência.")
             return render(request, 'mastidados/onboarding.html')
 
         try:
             with transaction.atomic():
-                # 2. Primeiro Nome (CORRIGIDO: pegando o primeiro item da lista)
+                # 2. Tratamento do Nome (Garante que seja String, não Lista)
                 partes_nome = nome_completo.split()
                 primeiro_nome = partes_nome if partes_nome else ""
 
+                # 3. Verificação de Duplicidade
                 if User.objects.filter(username=username).exists():
-                    messages.error(request, "Este nome de usuário já está em uso.")
+                    messages.error(request, "❌ Este usuário já existe. Tente outro nome.")
                     return render(request, 'mastidados/onboarding.html')
 
-                # 3. Criar Usuário
+                # 4. Criação do Usuário (AQUI definimos novo_user)
                 novo_user = User.objects.create_user(
                     username=username,
                     password=senha,
@@ -722,32 +744,35 @@ def onboarding(request):
                     first_name=primeiro_nome
                 )
 
-                # 4. Criar Perfil (O Coração do SaaS)
+                # 5. Criação do Perfil (Atenção aos nomes do models.py)
                 PerfilEmpreendedor.objects.create(
-                    usuario=novo_user,
+                    usuario=novo_user, # Aqui usamos a variável definida acima
                     ramo_atuacao=ramo,
-                    meta_faturamento=meta,
-                    plano='PADRAO'
+                    meta_sobrevivencia=meta_financeira, 
+                    plano='PADRAO',
+                    faturamento_mes_passado=faturamento_passado_val
                 )
 
-                # 5. Registro Quick-Win (Ativa o Semáforo)
-                if fat_passado and float(fat_passado) > 0:
+                # 6. Registro Quick-Win (Ativação imediata)
+                if faturamento_passado_val and float(faturamento_passado_val) > 0:
                     data_retroativa = date.today().replace(day=1) - timedelta(days=1)
                     Ganho.objects.create(
                         usuario=novo_user,
-                        valor=fat_passado,
+                        valor=faturamento_passado_val,
                         descricao="Estimativa Mês Anterior (Quick-Win)",
-                        data=data_retroativa,
+                        data_ganho=data_retroativa, 
                         meio_pagamento="DINHEIRO"
                     )
 
-                # 6. Login e Redirecionamento Profissional
-                login(request, novo_user)
-                messages.success(request, "🤩 Conta criada com sucesso!")
-                return redirect('painel')
+            # 7. Sucesso: Login e Redirecionamento
+            login(request, novo_user)
+            messages.success(request, f"🤩 Bem-vindo, {primeiro_nome}! Seu Semáforo já está ativo.")
+            return redirect('painel')
 
         except Exception as e:
-            messages.error(request, f"Erro técnico: {str(e)}")
+            # Captura o erro e mostra no console para você consertar
+            print(f"ERRO TÉCNICO NO CADASTRO: {e}")
+            messages.error(request, "🚑 Ops! Tivemos um erro ao processar seu cadastro. Tente novamente.")
             return render(request, 'mastidados/onboarding.html')
     
     return render(request, 'mastidados/onboarding.html')
@@ -772,31 +797,36 @@ def minha_agenda(request):
     else:
         mes_prox, ano_prox = mes + 1, ano
 
-    # 3. Busca ganhos e gastos apenas do período selecionado [1]
+    # 3. Busca ganhos e gastos apenas do período selecionado
     ganhos_mes = Ganho.objects.filter(
         usuario=request.user,
-        data__year=ano,
-        data__month=mes,
-    ).order_by('data')
+        data_ganho__year=ano,
+        data_ganho__month=mes,
+    ).order_by('data_ganho')
 
     gastos_mes = Gasto.objects.filter(
         usuario=request.user,
-        data__year=ano,
-        data__month=mes
-    ).order_by('data')
+        data_gasto__year=ano,
+        data_gasto__month=mes
+    ).order_by('data_gasto')
 
+    # --- NOVO TRECHO: "Mastigando" os dados para o template ---
+    # Criamos conjuntos (sets) com os dias que têm registros para busca rápida
+    dias_com_ganho = set(ganhos_mes.values_list('data_ganho__day', flat=True))
+    dias_com_gasto = set(gastos_mes.values_list('data_gasto__day', flat=True))
+    
     # 4. Detalhes do dia selecionado
     detalhes_dia = None
     if dia_selecionado:
-        ganhos_dia = ganhos_mes.filter(data__day=dia_selecionado)
-        gastos_dia = gastos_mes.filter(data__day=dia_selecionado)
+        ganhos_dia = ganhos_mes.filter(data_ganho__day=dia_selecionado)
+        gastos_dia = gastos_mes.filter(data_gasto__day=dia_selecionado)
         detalhes_dia = {
             'dia': dia_selecionado,
             'ganhos': ganhos_dia,
             'gastos': gastos_dia
         }
 
-    # 5. Geração do calendário em português [2]
+    # 5. Geração do calendário em português
     cal = calendar.Calendar(firstweekday=6)
     dias_calendario = cal.monthdayscalendar(ano, mes)
     
@@ -816,5 +846,7 @@ def minha_agenda(request):
         'ano_prox': ano_prox,
         'detalhes_dia': detalhes_dia,
         'hoje': hoje,
+        'dias_com_ganho': dias_com_ganho,
+        'dias_com_gasto': dias_com_gasto,
     }
     return render(request, 'mastidados/minha_agenda.html', contexto)

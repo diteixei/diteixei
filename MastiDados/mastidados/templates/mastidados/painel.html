@@ -22,10 +22,12 @@
         <!-- O SEMÁFORO (Círculo Dinâmico) -->
         <div class="relative flex items-center justify-center">
             <!-- Efeito de pulso para o semáforo -->
+            <form method="POST" action="{% url 'alternar_privacidade' %}"> 
             <div class="absolute w-48 h-48 {{ cor_hex }} rounded-full opacity-20 animate-ping"></div>
-            <div class="w-48 h-48 {{ cor_hex }} rounded-full shadow-2xl flex items-center justify-center border-8 border-white">
-                <span class="text-white font-black text-2xl tracking-tighter">{{ status }}</span>
-            </div>
+                <div class="w-48 h-48 {{ cor_hex }} rounded-full shadow-2xl flex items-center justify-center border-8 border-white">
+                    <span class="text-white font-black text-2xl tracking-tighter">{{ status }}</span>
+                </div>
+            </form>
         </div>
 
         <!-- MENSAGEM DE INTELIGÊNCIA ATIVA -->
@@ -35,18 +37,64 @@
             </p>
         </div>
 
-        <!-- RESUMO FINANCEIRO MASTIGADO -->
+        <!-- Modo Privacidade -->
+        <div class="mb-6">
+            <form method="POST" action="{% url 'alternar_privacidade' %}">
+                {% csrf_token %}
+                <button type="submit" class="flex items-center gap-2 bg-slate-800 text-blue-400 text-[10px] font-black py-2 px-4 rounded-full border border-slate-700 hover:bg-slate-700 transition uppercase tracking-widest">
+                    {% if perfil.modo_privacidade %}
+                        <i class="fas fa-eye"></i> Mostrar Valores
+                    {% else %}
+                        <i class="fas fa-eye-slash"></i> Modo Privacidade
+                    {% endif %}
+                </button>
+            </form>
+        </div>
+
+        <!-- Exemplo para o Saldo Real no painel.html -->
+        <p class="text-lg font-black text-gray-800">
+            {% if perfil.modo_privacidade %}
+                {{ progresso|floatformat:0 }}% da Meta
+            {% else %}
+                R$ {{ saldo|floatformat:2 }}
+            {% endif %}
+        </p>
+
+        <!-- RESUMO FINANCEIRO MASTIGADO (CORRIGIDO PARA PRIVACIDADE) -->
         <div class="w-full grid grid-cols-2 gap-4">
+            <!-- Bloco de Saldo -->
             <div class="bg-white p-4 rounded-2xl shadow-sm border-b-4 border-green-500 text-center">
-                <p class="text-[10px] uppercase font-bold text-gray-400">Saldo Real</p>
-                <p class="text-lg font-black text-gray-800">R$ {{ saldo|floatformat:2 }}</p>
+                <p class="text-[10px] uppercase font-bold text-gray-400">Status Atual</p>
+                <p class="text-lg font-black text-gray-800">
+                    {% if perfil.modo_privacidade %}
+                        {{ progresso|floatformat:0 }}% da Meta
+                    {% else %}
+                        R$ {{ saldo|floatformat:2 }}
+                    {% endif %}
+                </p>
             </div>
-            <div class="bg-white p-4 rounded-2xl shadow-sm border-b-4 border-blue-500 text-center">
-                <p class="text-[10px] uppercase font-bold text-gray-400">Sua Meta</p>
-                <p class="text-lg font-black text-gray-800">R$ {{ meta|floatformat:2 }}</p>
-            </div>
+
+        <!-- Bloco de Meta -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border-b-4 border-blue-500 text-center">
+            <p class="text-[10px] uppercase font-bold text-gray-400">Sua Meta</p>
+            <p class="text-lg font-black text-gray-800">
+                {% if perfil.modo_privacidade %}
+                    *** (Oculto)
+                {% else %}
+                    R$ {{ meta|floatformat:2 }}
+                {% endif %}
+            </p>
         </div>
     </div>
+
+    <!-- Exemplo para o Saldo Real no painel.html -->
+    <p class="text-lg font-black text-gray-800">
+        {% if perfil.modo_privacidade %}
+            {{ progresso|floatformat:0 }}% da Meta
+        {% else %}
+            R$ {{ saldo|floatformat:2 }}
+        {% endif %}
+    </p>
 
     <!-- DASHBOARD COM GRÁFICO -->
     <section class="bg-slate-900/50 p-6 rounded-3xl border border-slate-800 shadow-2xl mb-8">
@@ -96,7 +144,7 @@
 
         <div class="mt-8 w-full flex flex-col items-center space-y-3 px-4">
         <!-- AÇÃO 1: CALCULAR INVESTIMENTO (Novo) -->
-            <a href="{% url 'calcular-investimento' %}" class="w-full max-w-xs bg-blue-700 text-white text-xs font-black py-4 px-6 rounded-2xl shadow-lg shadow-blue-100 hover:bg-blue-500 transition flex items-center justify-center gap-3 text-center uppercase tracking-tighter">
+            <a href="{% url 'calcular_investimento' %}" class="w-full max-w-xs bg-blue-700 text-white text-xs font-black py-4 px-6 rounded-2xl shadow-lg shadow-blue-100 hover:bg-blue-500 transition flex items-center justify-center gap-3 text-center uppercase tracking-tighter">
                 <i class="fas fa-calculator text-sm"></i>
                 Calcular Investimento
             </a>
@@ -107,7 +155,7 @@
             </a>
 
             <!-- AÇÃO 3: BAIXAR RESUMO MENSAL (Inversão de cor corrigida) -->
-            <a href="{% url 'gerar_resumo_pdf' %}" class="w-full max-w-xs bg-gray-600 text-white text-xs font-black py-4 px-6 rounded-2xl shadow-lg shadow-white/500 hover:bg-white hover:text-black transition flex items-center justify-center gap-3 uppercase">
+            <a href="{% url 'gerar_resumo_pdf' %}" class="w-full max-w-xs bg-gray-700 text-white text-xs font-black py-4 px-6 rounded-2xl shadow-lg shadow-white/500 hover:bg-white hover:text-black transition flex items-center justify-center gap-3 uppercase">
                 <i class="fas fa-file-pdf text-sm"></i> Baixar Resumo Mensal
             </a>
         </div>
@@ -135,25 +183,34 @@
             {% endfor %}
         {% endif %}
 
-<!-- MENU DE NAVEGAÇÃO INFERIOR (ESTILO PWA) -->
-<nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-4 flex justify-around items-center z-20 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
-   
-    <!-- PAINEL - VERDE -->
-    <a href="{% url 'painel' %}" class="flex flex-col items-center text-green-600 hover:text-green-800 transition">
-        <span class="text-2xl mb-1">🚦</span>
-        <span class="text-sm font-black uppercase tracking-tighter">Painel</span>
+        <!-- O "Pulo do Gato": Um div vazio para empurrar o scroll -->
+        <div class="h-20"></div>
+
+<!-- MENU DE NAVEGAÇÃO INFERIOR FLUTUANTE (ESTILO PREMIUM PWA) -->
+<nav class="fixed bottom-4 left-4 right-4 bg-gray-900/80 backdrop-blur-lg border border-gray-800 px-2 py-3 flex justify-around items-center z-50 rounded-[32px] shadow-2xl">
+
+    <!-- PAINEL - VERDE DINÂMICO -->
+    <a href="{% url 'painel' %}" class="flex flex-col items-center group transition-all duration-300">
+        <div class="p-2 rounded-2xl group-active:bg-green-500/20 group-hover:scale-110 transition">
+            <span class="text-2xl filter drop-shadow-[0_0_8px_rgba(34,197,94,0.5)]">🚦</span>
+        </div>
+        <span class="text-[10px] font-black uppercase tracking-widest text-green-500 mt-1">Painel</span>
     </a>
 
-    <!-- REGISTROS - AZUL -->
-    <a href="{% url 'registros' %}" class="flex flex-col items-center text-blue-600 hover:text-blue-800 transition">
-        <span class="text-2xl mb-1">➕</span>
-        <span class="text-sm font-black uppercase tracking-tighter">Registros</span>
+    <!-- REGISTROS - O BOTÃO DE AÇÃO (DESTAQUE CENTRAL) -->
+    <a href="{% url 'registros' %}" class="flex flex-col items-center -mt-10 transition-all duration-300">
+        <div class="bg-blue-600 p-4 rounded-full shadow-[0_0_20px_rgba(34,99,225,0.6)] border-4 border-black hover:bg-blue-500 active:scale-50 transition">
+            <span class="text-2xl text-white">➕</span>
+        </div>
+        <span class="text-[10px] font-black uppercase tracking-widest text-blue-400 mt-2">Registros</span>
     </a>
 
-    <!-- AJUSTES - CINZA -->
-    <a href="{% url 'ajustes' %}" class="flex flex-col items-center text-gray-500 hover:text-gray-700 transition">
-        <span class="text-2xl mb-1">⚙️</span>
-        <span class="text-sm font-black uppercase tracking-tighter">Ajustes</span>
+    <!-- AJUSTES - CINZA ELEGANTE / ROXO (UPSell) -->
+    <a href="{% url 'ajustes' %}" class="flex flex-col items-center group transition-all duration-300">
+        <div class="p-2 rounded-2xl group-active:bg-gray-500/20 group-hover:scale-110 transition">
+            <span class="text-2xl opacity-80 group-hover:opacity-100">⚙️</span>
+        </div>
+        <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 mt-1">Ajustes</span>
     </a>
 </nav>
 

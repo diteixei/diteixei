@@ -25,11 +25,13 @@ SECRET_KEY = 'django-insecure--it8y-)&)2n$9(cks@_3#r3sxx6+=k1(8yaf3r1)=b(b$=0r+4
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['race-clique-grafted.ngrok-free.dev', '127.0.0.1', 'localhost', 'https://mastidados.com.br', 'mastidados.com.br']
+ALLOWED_HOSTS = ['race-clique-grafted.ngrok-free.dev', '127.0.0.1', 'localhost', 'https://mastidados.com.br', 'mastidados.com.br', 'www.mastidados.com.br']
 
 # ATENÇÃO: Aqui é obrigatório incluir o "https://"
 CSRF_TRUSTED_ORIGINS = [
     'https://race-clique-grafted.ngrok-free.dev',
+    'https://mastidados.com.br',
+    'https://www.mastidados.com.br'
 ]
 
 # Application definition
@@ -128,7 +130,7 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'mastidados/static'),
 ]
 
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') 
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # Avisa ao Django para enviar usuários não logados para a nova tela de login [146, CONV]
@@ -151,3 +153,10 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'seu-email@gmail.com'
 EMAIL_HOST_PASSWORD = 'sua-senha-de-app-do-google' # Não é a senha normal, é uma senha de app.
 DEFAULT_FROM_EMAIL = 'MastiDados <seu-email@gmail.com>'
+
+# CONFIGURAÇÃO DE NOTIFICAÇÕES PWA (VAPID)
+WEBPUSH_SETTINGS = {
+    "VAPID_PUBLIC_KEY": "BDd_WJWM9fE3KdEnobyce1ImaooDSINuvLsX8BOI3ZQcQ3wYT_X5uGk8414-9l6qMuoUVzmlUtXNZgFtrUah7_o",
+    "VAPID_PRIVATE_KEY": "_NOfVKW6H7wrzFw9zj3Dv0reHugmmcS69x2rBvZE4cE",
+    "VAPID_ADMIN_EMAIL": "mailto: <mastidados@gmail.com>"
+}

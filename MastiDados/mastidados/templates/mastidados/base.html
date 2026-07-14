@@ -2,6 +2,17 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+    <!-- No <head> -->
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+
+    <!-- Antes do fechamento do </body> -->
+    <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register("{% static 'sw.js' %}")
+        .then(() => console.log("MastiDados PWA Ativo!"))
+        .catch(err => console.log("Erro no PWA:", err));
+    }
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MastiDados 🚦</title>
@@ -45,7 +56,7 @@
 </body>
 </html>
 
-    <!-- 3. Scripts: Detecção iOS e Registro do PWA -->
+    <!-- Scripts: Detecção iOS e Registro do PWA -->
     <script>
         // Registro do Service Worker (SW)
         if ('serviceWorker' in navigator) {
@@ -66,6 +77,30 @@
             }
         });
     </script>
+
+    <!-- SCRIPT DE PERMISSÃO PARA NOTIFICAÇÕES (Fricção Zero) -->
+    <script>
+        function pedirPermissao() {
+            if (!('Notification' in window)) {
+                console.log("Este navegador não suporta notificações.");
+                return;
+            }
+
+            Notification.requestPermission().then(permission => {
+                if (permission === 'granted') {
+                    console.log("MastiDados autorizada a enviar alertas! 🚦");
+                    // Aqui o sistema registra o "token" do celular do Márcio no seu banco de dados
+                }
+            });
+        }
+
+        // Só pede a permissão se o usuário ainda não decidiu (evita popups chatos)
+        if (Notification.permission === 'default') {
+            // Podemos disparar isso após o primeiro login bem-sucedido
+            window.addEventListener('load', pedirPermissao);
+        }
+    </script>
+
 </body>
 </html>
 
