@@ -1,0 +1,172 @@
+Ambiente virtual
+python -m venv venv
+
+Ativar venv
+.\venv\Scripts\Activate
+
+_____________
+	No vídeo de hoje nós vamos construir uma aplicação para celulares utilizando Python com conexão a banco de dados utilizando o Framework 'flet'. Este 
+framework Python vai permitir transcrever códigos Python para uma linguagem de programação de desenvolvimento frontend chamada 'Dart', uma 
+linguagem que usa o já muito conhecido framework 'Flutter'. Um Framework sólido para desenvolvimento de interfaces web seja para navegadores, seja 
+para outros dispositivos como celulares.
+
+	Como sabemos, Python é uma linguagem para diversas áreas como desenvolvimento backend, para construção de API's, desenvolvimento full stack
+com Django, ciência de dados, ou machine learning e diversos outras finallidades. Mas, existe uma área que o Python ainda não cresceu tanto e não foi
+tão desenvolvido. Desenvolvedores Python não dedicam tanto tempo para construir boas ferramentas nessa área que é o desenvolvimento de interfaces 
+para celulares e dispositivos móveis. Para isso que o 'flet' surgiu, pois nenhuma outra tecnologia, ou biblioteca se comparava com o React Native, ou
+o próprio Flutter.  
+
+	O código escrito 100% com Python, não é necessário saber absolutamente nada de Dart, ou Flutter e tudo que aquilo que foi escrito em Python será
+transcrito para um código em Dart. Então será possível escrever códigos em Python para dispositivos móveis com alta qualidade sem saber nenhuma outra
+linguagem de programação. A vantagem disso é bem óbvia, se compararmos Python com Dart pra Construção de aplicações backend, Python vai ser muito 
+melhor pra Construção do backend, grandes aplicações no mundo foram feitas com Python, como por exemplo o Instagram, o Pinterest, o Spotify, Dropbox,
+o YouTube e várias outras empresas. Porque Python é uma linguagem muito poderosa para backend e automação. Mas, Python já não é tão poderoso para 
+desenvolvimento de aplicações móveis. Então imagine um cenário que não é necessário uma aplicação super completa, robusta, poderosa, escalável, isso o
+Python ofereceria, entretanto, para construir as interfaces para aplicações móveis mais avançadas é aí que entra o 'flet'. 
+
+	Construíremos uma aplicação para cadastro de produtos, este passo a passo não é para ser um curso completo de 'flet', é apenas para conhecer a 
+ferramenta e aprender um pouco sobre este framework.
+
+	Primeiro passo vai ser criar um arquivo e eu vou chamar esse arquivo de app p P que vai ser o nosso 
+ App Mobile e Ok crie esse nosso app e a gente vai precisar importar o flat pra gente conseguir fazer isso a gente precisa primeiro instalar essa 
+ ferramenta então no nosso terminal eu vou dar um PIP install flat  F perfeito aqui ele vai fazer o download dessa ferramenta vamos esperar alguns 
+ segundinhos aqui já vai concluir o download perfeito agora nós vamos fazer um Import flat o flat a forma com que ele foi construído a gente vai 
+ precisar referenciar ele sempre no nosso código a gente vai ter que fazer Flat Flat ponto alguma coisa flat ponto outra coisa e flat não é uma 
+ palavra tão pequena assim  Então a gente para facilitar a gente escreve FT tá então a gente importa flat e chama como FT para em vez de gente 
+ digitar flat toda hora a gente digita FT beleza Tá então feito isso pessoal a gente pode começar a escrever a nossa interface a primeira coisa a 
+ nossa interface sempre vai partir de um FT app certo e o target vai ser igual a Main cai o que que esse código tá fazendo aqui então isso daqui eu 
+ tô inicializando um aplicativo com essa Ferramenta ft.pou passar como parâmetro Qual que é a minha função Python que vai ser responsável por definir
+ aquela interface no caso eu estou falando olha a interface que eu vou rodar vai ser uma interface chamada Main certo só que essa função aqui ela não
+ existe então eu preciso agora de definir essa função então Def Main certo e esse Main aqui ele vai receber aqui uma variável um parâmetro que vai 
+ ser a nossa page Então Vou chamar de page certo e eu vou decorar ele com FT P page vou decorar não vou tipar ele com FT pon page então aqui o 
+ próprio flat vai fazer uma injeção de dependência e vai passar para a nossa função Main a a nossa página da nossa interface a gente vai poder 
+ construir ela ela no caso o flat até então ele vai passar uma página em branco sem nada ali dentro e a gente vai poder adicionar dentro dessa 
+ variável page aqui os nossos elementos Nossos botões os nossos inputs e assim por diante então isso daqui é uma página em branco deixa eu vir até aqui vou abrir meu terminal e vou rodar o meu código Python 3 app.py rodo o nosso código deixa eu trazer aqui para vocês ó essa daqui é a nossa página no caso uma página em branco não tem absolutamente nada aqui dentro porque eu não falei para ele ter nada então aqui o flat ele fez uma injeção de dependência para a nossa função Main passou a nossa página 
+
+ A página tá então ela está em branco agora a gente pode começar a criar as nossas páginas e definir os nossos elementos aqui dentro dela então Primeira coisa eu quero ter um elemento escrita assim ó cadastro ou por exemplo cadastro de produtos ou nome do produto e assim por diante eu quero colocar um texto na nossa tela como que a gente pode fazer para inserir esse texto é bem simples tá eu posso dar um FT pon text isso daqui é o nosso elemento de texto e 
+
+ Eu atribuo isso aqui para uma variável por exemplo eu vou colocar aqui é um TXT underline título que vai ser o título do produto vai ser igual a FT ptex e aqui eu passo um texto e aqui eu vou digitar o seguinte título do produto dois pontos e embaixo desse título eu quero colocar o input para poder digitar o título do produto já que vai ser uma ferramenta de cadastro de produtos certo pessoal Ok Caio se eu 
+
+ Rodar isso daqui ele vai aparecer alguma coisa na minha interface Não ela tá vazia ainda tá pessoal por quê eu simplesmente criei uma variável eu não adicionei essa variável dentro da minha page tá vendo isso daqui é a minha página essa variável aqui esse parâmetro é o que está sendo renderizado na nossa interface eu não falei que page vai ter esse atributo aqui então a gente precisa adicionar esse atributo então eu posso fazer um page poned abre e feche 
+
+ Parênteses e aqui dentro eu vou adicionar quem que eu vou adicionar o TXT P título perfeito e além disso eu já quero dar aqui um page.on title também title vai ser igual a cadastro app só pra gente ter um título da nossa aplicação que é aquela Barrinha que aparece lá em cima agora rodando o nosso código olha só o que que nós vamos ter Aqui nós temos lá ó o título do produto que aparece aqui em cima no caso cadastro app e nós temos aqui também o 
+
+ Texto título do produto que é onde eu vou colocar e escrever o título do produto que eu desejo cadastrar por exemplo se eu sou um supermercado vou cadastrar lá maçã banana carne e assim por diante perfeito criei agora um um campo de de título agora eu vou criar um campo de input que é quando o usuário digita alguma coisa ali dentro tá então vou criar uma variável chamada produto que é onde ele vai digitar o título do produto que a minha dentação que tá 
+
+ Errada tá errada a minha identação hein deixa eu ver deixa eu só ajeitar minha dentação aqui pessoal aí Beleza vou criar vou criar aqui um produto vai ser igual agora pra gente criar um campo que onde o usuário vai digitar alguma coisa no caso eu quero que ele digite um texto Então vou passar um text Field perfeito passei aqui meu text Field e eu posso passar pro text Field uma Label Label vai ser igual é o como se 
+
+ Fosse o Place holder dos nossos inputs no HTML aquele textinho que é aparece ali quando eu começo a digitar ele some eu vou colocar aqui digite o título do produto três pontinhos para mim faz total sentido beleza e agora eu posso passar um outro parâmetro também que é o seguinte que é o text Aline Ou seja quando eu digitar algo nesse input esse texto vai começar a ser escrito da onde do meio da da direita da esquerda e assim por diante então por exemplo e a 
+
+ Gente sabe que por padrão tudo que a gente vai normalmente começar a escrever a gente começa a escrever da esquerda pra direita né mas por exemplo se eu quero inverter isso eu posso fazer um FT p textalign ponle p right na verdade para começar da direita então rodando esse nosso código nós temos aqui ah tá aqui ele não apareceu o nosso input Por que que não apareceu Porque eu simplesmente criei a 
+
+ Variável e não adicionei na página Vamos adicionar na página produto vou vim aqui e vou rodar o nosso app Então eu tenho lá o título do produto nós temos aqui o Place holder que eu defini que no caso aqui o flat chama de Label e agora eu posso digitar alguma coisa se você reparar a nossa setinha tá piscando à direita ó então quando eu digito algo ele começa lá da direita eu não quero isso eu quero que ele comece do Left mesmo que é o padrão normalmente então 
+
+ Eu rodo aqui e agora quando eu digito algo repare aqui ó ele começa da onde eu já esperava perfeito criei esses dois elementos na nossa interface Vamos criar agora um campo de preço nós vamos ter o título do produto e o preço eu quero cadastrar isso no banco de dados acho que é o suficiente então agora vamos chamar um TXT TXT underline preço vai ser igual a um FT P Text e eu vou chamar aqui 
+
+ De Vamos colocar um preço do produto preço do produto OK agora vamos criar também o preço que é onde o usuário vai de fato digitar aquele valor então agora eu chamo um TXT um FT pon e agora a gente vai chamar aqui um text Field perfeito só que agora eu quero que ele mostre que o valor comece com zero no caso comece o preço com zero então passo value é igual a zero eu inicializo esse campo de texto com zero Vou colocar aqui uma Label vou falar o seguinte para 
+
+ Ele olha começa escrito o seguinte assim e Digite o preço do produto acho que ficou legal e a gente passa nosso text Aline com FT textalign textalign P left perfeito colocamos esses dois Campos e agora eu quero criar um botão vou chamar de btn btn produto vai ser igual eu posso passar um FT elevated Button certo e aqui eu passo 
+
+ O texto do botão vou colocar cadastrar perfeito agora nós temos outros três elementos para que esses três elementos apareça na tela eu preciso passar dentro da nossa função page PED Então vamos lá vírgula TXT P preço vírgula preço vírgula btn produto agora quando a gente roda o nosso código as coisas começam a ficar um pouco mais interessantes ó eu tenho aqui a minha interface então eu tenho lá o título do produto um espaço para digitar e o preço 
+
+ É um espaço para digitar o valor Ok e o botão cadastrar aqui exatamente como esperado agora eu quero dar funcionalidade para isso tá a gente vai fazer conexão com o banco de dados nessa aula aqui é uma aula introdutória S sobre flat e a gente não vai ter nenhum backend eu vou pedir para vocês que Caso vocês tenham interesse em aprender a criar um aplicativo mobile o front end e realizar uma conexão com uma API escrita em 
+
+ Jungle Ninja ou qualquer outro Framework do Python como realizar uma conexão do flat do seu aplicativo mobile com um backend Ito em Python comenta aqui eu quero para eu saber que vocês querem esse vídeo e eu poder trazer para vocês aí a gente vai aprender a como conectar tudo isso que a gente tá vendo que é o front end o desenvolvimento da interface com o nosso backend que é as funcionalidades por trás da nossa aplicação perfeito galera aí a gente 
+
+ Pode fazer cadastro de usuário login recuperação de senha uma aplicação bem maneira utilizando um backend Já que é o backend que traz todo o poder da nossa aplicação porque só de interface um programador não vive certo Mas enfim nessa aula a gente não vai ver isso mas o que que a gente vai ver é que eu quero dar funcionalidade para esse botão btn produto eu já quero cadastrar direto no banco de dados não quero conectar iepi nem nada do tipo é o banco de dados do 
+
+ Próprio celular da pessoa ela tá cadastrando não no servidor da empresa no celular dela se o celular dela for roubado por exemplo ela perdeu todos os dados porque a gente não tem nenhum backend beleza pessoal tranquilo que que a gente vai ter que fazer agora então eu preciso fazer nesse btn produto que é o nosso elevated Button eu preciso passar um parâmetro aqui chamado on Click on underline Click e a gente passa uma função qualquer eu vou chamar essa 
+
+ Função de cadastrar poderia dar qualquer outro nome aqui ele começa a me mostrar um erro falando que essa função não existe e ela realmente não existe Vamos criar ela então eu vou vir aqui e vou criar uma Def cadastrar aqui dentro da nossa função Main mesmo e eu vou receber um parâmetro dentro de cadastrar chamado event eu vou chamar de e apenas só para simplificar para nós perfeito e agora eu posso dar um print por exemplo aqui fui chamado fui chamado só para vocês verem 
+
+ Que isso está funcionando então roda o nosso código e reparem agora que quando eu pressionar no botão cadastrar ele vai mostrar um print aqui no nosso terminal para nós ó cliquei em cadastrar ele mostrou fui chamado cliquei em cadastrar ele mostrou fui chamado perfeito então o que que nós vamos ter que fazer aqui agora nós precisamos acessar os valores tanto do que ele digitou em produto quanto ele digitou em preço Então em vez de printar fui chamado eu posso printar 
+
+ Produto produto pon value e também posso printar preço pon value para acessar o valor daquele e daquela variável que a gente tinha no Python então venho aqui então se eu digitar aqui teste e digitar aqui um ele vai mostrar lá teste e um perfeito a gente conseguiu acessar esses dados aqui só que agora a gente precisa trabalhar com a conexão no banco de dados eu preciso criar uma tabela no banco de dados para que esses dados possam ser salvos lá dentro então agora 
+
+ A gente vai criar uma outra camada da nossa aplicação para quem já é aluno da Python full que é o nosso curso completo sobre Python e Jungle entende muito bem as arquiteturas de software que a gente trabalha com python então a arquitetura mvc E mvt são muitas muito utilizadas quando a gente tá criando aplicações com python tá então o que que é o mvc é a gente separar a nossa aplicação em camadas o m seria a camada de models que é a parte de banco de dados onde a gente 
+
+ Modela os nossos bancos de dados nós temos a camada de views e a camada é de C que seria o controllers então views seria a parte da interface e os controllers seria a parte da lógica da nossa aplicação no caso agora a gente precisa modelar um banco de dados então a gente Teoricamente tá criando uma Model Então vou criar um outro arquivo Kai você poderia fazer tudo no mesmo arquivo poderia mas por boas práticas de programação a gente não vai fazer tudo 
+
+ Num arquivo só então New file eu chamo models.py ok aqui eu quero o utilizar um ORM tá eu não vou entrar em muitos detalhes sobre isso que que é o sell e alkem porque isso aquii é uma aula sobre flat pra gente conhecer essa ferramenta eu estou partindo do pressuposto que vocês já conhecem o skl alkm mas se não conhecer Fica tranquilo que vai dar aí para entender no no decorrer dessa aula Mas no geral o skl alkem é uma ferramenta pra gente conseguir manipular 
+
+ Banco de dados utilizando Python puro pra gente consegui utilizar essa essa tecnologia a gente vai ter que instalar ela então vou dar um PIP install s KL Alem e eu vou trazer um código aqui já da nossa banco de dados modelado que é este daqui tá aqui ele não tá reconhecendo Deixa eu só sair e voltar aqui para ele Reconhecer mais rápido SQ alkem aí perfeito Kai O que que você tá fazendo aqui então Primeira coisa eu estou criando uma string de conexão eu 
+
+ Estou falando que eu vou utilizar o banco de dados selite que é um banco de dados local que roda na própria máquina da nossa aplicação e esse banco de de dados vai se chamar projeto 2.db é o nome que eu dei pro banco de dados aí eu crio uma endine que é a nossa conexão eu passo com que é a nossa string de conexão que fala qual que é o banco de dados e onde que ele está pra gente poder trabalhar com ele depois eu crio uma session que vai ser basicamente uma 
+
+ Camada intermediária onde os dados ficam no banco de dados para depois eu salvar eles ali dentro e o que importa para nós aqui por enquanto é essa nossa classe produto se você ver ela erda de base que vem aqui dessa função declarative base também é do skq alkem Não se preocupem com skl alkem muito agora mas o que vocês precisam saber é que essa classe do Python ela vai se transformar em uma tabela no banco de dados o SQL alkem vai criar uma tabela no banco de dados de 
+
+ Acordo com os valores que eu passei aqui em produto Então eu estou falando que essa tabela ela vai se chamar pessoa no caso escrevi errado aqui é produto certo ela vai se chamar produto e ela vai ter três colunas a coluna ID que vai ser aí eu passo uma coluna que ela vai ser do tipo integer e e ela vai ser a nossa primary Key depois eu estou passando um título eu estou falando que ele vai ser uma string e a quantidade máxima de caracteres dele é 50 e depois eu tenho 
+
+ Uma coluna chamada preço e o tipo de dado dele é um float Caio quando eu rodo isso daqui quando eu faço Python 3 models.py e pressiona um enter repare que foi criado aqui o projeto 2.db exatamente com o mesmo nome que eu passei aqui e quando eu abre esse arquivo pra gente visualizar ele olha só o que que nós temos aqui ó a de título e preço Nós criamos essa tabela lá no banco de dados Caio como é que eu faço para ver o banco de dados pelo vest code 
+
+ Instala ess essa extensão aqui ó selite viewer selite viewer eu tenho essa daqui instalada tá sem ela você não vai conseguir ver pelo vscode o seu banco de dados então certo temos uma tabela no banco eu quero inserir os dados ali dentro vamos fazer isso agora então a gente volta lá pro nosso app perfeito e aqui a gente tem a nossa função castrar que é quando eu clico no botão é btn produto feito isso vamos começar a trabalhar primeiro passo eu vou criar 
+
+ Uma variável chamada novo underline produto que vai ser a variável que eu vou instanciar a nossa classe produto lá das nossas models Então vou precisar importar ela então eu faço from lá do meu arquivo models que eu acabei de criar importa para mim a minha tabela do banco de dados chamada produto perfeito eu falo que ela vai ser igual a produto e eu instanci ela o título do produto vai ser igual a que a minha variável produto que é essa daqui ponto value que 
+
+ A gente já viu como que a gente acessa vírgula e nós temos também o preço vai ser igual a preço ponto value então o que que é o produto é essa classe aqui ó eu não tenho lá o título e o preço que eu preciso passar estou passando o ID como ele é uma primary ke a gente não precisa passar ele vai ser gerado automaticamente perfeito o que que a gente a gente vai fazer agora nós precisamos pegar isso daqui e adicionar 
+
+ Na camada intermediária do SQL al falar olha tem uma alteração para ser feita no banco de dados então eu faço session session PED e eu passo novo underline produto só que para isso daqui funcionar eu preciso ter uma conexão com o banco de dados e a conexão foi feita apenas nesse arquivo models.py então eu vou copiar todas essas linhas de código aqui e trazer para cá ó perfeito e faltas as importações também beleza o declarative base aqui a 
+
+ Gente não vai usar isso aqui tudo a gente não vai usar OK agora sim então falando olha SQL alkem vou fazer uma alteração no banco de dados isso daqui só informa pro SQL alkem que foi feita uma alteração no banco mas isso daqui não foi de fato efetivado no banco de dados para eu de fato efetivar no banco de dados eu preciso executar um session pcit abre e fecho parênteses isso isso daqui vai salvar os nossos produtos lá no banco e eu posso dar um print agora 
+
+ Produto produto salvo com sucesso Ótimo vamos testar Então vou rodar nosso código e vou abrir meu banco de dados aqui ó Open anyway aqui beleza e vamos rodar o nosso arquivo app.py trazer ele aqui para vocês ok tenho lá aqui repare que não tem nenhum produto cadastrado vou cadastrar a maçã maçã e ela tá custando R 3 uma maçã vou vir em cadastrar e ele mostrou aqui ó 
+
+ Produto salvo com sucesso Será que foi salvo no banco mesmo atualiza a página e tá lá aid de um maçã que é o nome do produto e o preço do produto como R 3 perfeito era isso que eu esperava vamos cadastrar um outro produto vou cadastrar a banana banana a banana custa r$ 2 cadastrar venho para cá atualizo foi salvo no banco de dados perfeito 100% era isso que eu esperava até agora o que que falta pra gente finalizar o que eu 
+
+ Pretendia fazer na aula de hoje é a gente mostrar duas mensagens de produto cadastrado com sucesso ou erro ao Cadastrar produto alguma coisa do tipo e também listar todos os produtos que estão cadastrados no banco vamos lá como que a gente vai fazer isso para listar todos os produtos a gente pode utilizar uma list viw que é uma tipo uma estrutura de dados do próprio flat para ser exibida na na interface então a gente pode criar o seguinte aqui em cima 
+
+ Dessa nossa função cadastrar eu vou criar uma variável chamada lista underline produtos que vai ser igual a FT P listview abre fech parênteses então criei uma lista de produtos ali dentro só que ela tá vazia eu não adicionei nenhuma informação dentro dela eu quero adicionar quais informações dentro dessa lista todos os dados que estão presentes lá no banco então eu preciso então buscar os dados do banco de dados para depois inserir nesta list View vamos 
+
+ Fazer isso então vou fazer ó logo após adicionar essas informações aqui de TXT título produto até btn produto eu vou fazer agora a nossa list View então vou fazer um for P in eu preciso iterar sobre todos os produtos que está lá no banco de dados como que eu faço para buscar os produtos Lá do banco de dados com skl alkem é bem simples eu faço através da minha session ponto query ou seja vou fazer uma query no banco de dados qual tabela eu quero buscar alguma 
+
+ Informação quero buscar na tabela produtos eu quero trazer quais dados eu quero filtrar os dados por exemplo Quero trazer todos os produtos onde o preço é maior que r$ 50 não eu quero trazer todos os produtos então ponto All de todos então vamos trazer todos os produtos e dou um dois pontos isso daqui quando eu faço print IP Repare no seguinte tá quando eu rodo o nosso código ele vai mostrar aqui ó modelos produtos ob tal tal tal mods produtos 
+
+ Objects tal tal tal ele mostrou duas vezes que eram os dois produtos que a gente tinha no banco se eu faço P pon título ele me mostra o título de cada um desses produtos que ele buscou do banco ó dá só uma olhada maçã e banana tá aqui perfeito só que eu não quero mostrar esse esse valor na tela eu quero adicionar ele dentro da nossa lista de produtos então vou fazer o seguinte lista under produtos pon controls ponto append e aqui eu vou fazer o seguinte eu 
+
+ Vou dar um FT P text eh Text e eu vou passar agora o nome do produto que é o seguinte p. título perfeito isso daqui vai salvar lá no banco vai salvar na nossa interface não que que eu preciso fazer para que isso daqui se apareça lá na interface Paid PED então Paid PED e a gente adiciona a nossa lista de produtos lá na interface lista produtos vírgula perfeito vamos rodar nosso código e tá lá olha só maçã e banana aparecendo 
+
+ Perfeitamente que era o que eu esperava Caio se eu cadastrar um novo produto por exemplo grão de bico grão de bico o preço tal R 10 cadastrar Opa o produto foi cadastrado no banco só que ele não foi exibido aqui ele só vai aparecer na nossa interface quando eu fechar a nossa aplicação eu rodar ela de novo ele vai aparecer ó aqui ó grão de bico só que isso é um problema eu quero que logo que eu faça e a inserção do produto ele já atualize na nossa lista também então o 
+
+ Que que eu posso fazer logo quando eu salvo o meu produto eu faço o meu commit eu já replico esse código que eu fiz aqui ó lista produtos P cont control.on append eu já adiciono o novo produto na nossa lista de produtos então eu faço lista produtos PC controls append e eu adiciono FT ptex e aqui eu passo agora só que agora vai ser produto pon value que é o valor que a gente está salvando no banco de dados isso resolve o nosso primeiro 
+
+ Problema certo então venho aqui ó vou cadastrar lá teste um valor zero ele vai me mostrar ele não me mostrou Ah tá significa o seguinte ele adicionou esse lista produtos aqui ele adicionou esse valor em lista produtos Mas por que que ele não atualizou na nossa interface porque eu não atualizei a página eu já tinha dado o page PED então ele adicionou anteriormente só que depois ele não atualizou a nossa página então depois disso eu preciso fazer Paid P 
+
+ Update Já que é ele que vai atualizar a página e meio que replicar esse ponto Ed de novo então roda o nosso código e vamos lá agora ó ele tá listando aqui esses quatro valores vou digitar teste do vou pressionar um cadastrar e tá lá ele atualizou de dinamicamente quando eu fecho a nossa aplicação e abro ela de novo o valor ainda tá aparecendo lá perfeito só que Car isso aqui ainda tá feio como que a gente pode melhorar isso e é simples tá pessoal vamos lá primeiro 
+
+ Passo que é aqui em vez de eu adicionar apenas um FT ptex vamos adicionar um FT P container ou seja vamos englobar ele em volta de um contêiner pra gente poder estilizar ele eu faço um FT pon container abro parênteses jogo isso aqui para cá e jogo is aqui para cá certo então eu coloquei dentro desse contêiner que que é um contêiner é basicamente um elemento do Flash onde a gente vai poder colocar outros elementos só que a gente pode estilizar ele e a gente pode passar 
+
+ Algumas propriedades então aqui vou passar vírgula e eu vou passar um BG color vai ser igual vou passar aqui FT Colors Colors pon e pon black black qual black que eu tinha usado acho que era Black 12 acho que fica legal certo vou passar um pading também para não ficar tudo muito junto então pading vai ser igual passar uns 15 acho que tá bom e vou passar o meu align ou 
+
+ Seja isso aqui vai ficar alinhado como então FT P alignment pon alignment ponto ah eu quero ficar alinhado à esquerda à direita e assim por diante não quero ficar alinhada no centro então Center beleza vamos ver isso aqui como é que tá ficando vou dar aqui um tá nosso código de novo e olha só já mudou já tá um pouco melhor agora nós temos aqui uma cor um pouco mais escura da cor de fundo tá Centralizado aqui no meio e não tá tudo tão junto 
+
+ Mais só que eu quero dar uma margem aqui entre um espacinho e outro então vou colocar aqui um vírgula Margin é igual a 3 vou colocar também um border radius de 10 acho que vai ficar bom vamos rodar nosso código vim para cá e agora sim ó isso daqui que eu esperava agora já tem um espacinho entre um contêiner e outro ó perfeito assim tá top quando eu tentar adicionar um produto você vai ver que ele vai bugar a nossa interface ó tá vendo que bugou não 
+
+ Tá seguindo esse mesmo padrão é porque aqui quando eu abra a nossa aplicação Eu Estou adicionando este contêiner mas lá na nossa função cadastrar eu não atualizei então aqui eu vou trocar para o valor que eu acabei de criar e aqui eu mudo para produto P value produto p value excelente roda o nosso código e agora sim ele vai funcionar ó 
+
+ Colocar aqui um teste cadastrar agora sim funcionando perfeitamente era isso que eu esperava cai o que que a gente precisa fazer agora eu quero que quando deu certo de eu salvar aquele campo no banco de dados ele me mostra uma mensagem produto salvo com sucesso se aconteceu algum erro ele mostra Erro interno do sistema o erro ao Cadastrar produto como que a gente pode desenvolver isso Primeira coisa eu vou fazer o seguinte eu vou criar dois dois 
+
+ Campos de texto que vai ser o TXT erro TXT underline erro vai ser igual aft pon container E dentro dele eu vou ter um FT P Text e eu vou ter o texto aqui o seguinte erro ao salvar o produto Ok só que esse contêiner aqui eu vou passar um parâmetro para ele que é o visible como false ou seja ele tá lá mas ele ele não tá visível ele não tá sendo exibido na interface e eu vou criar o TXT acerto vou copiar aqui cont control 
+
+ Ctrl v vou trocar o nome da variável então acerto e vou trocar aqui de erro ao salvar o produto para produto salvo com sucesso e ele também vai ser um visible false a gente só vai tornar ele visível quando alguma ação acontecer eu quero dar uma estilizada nele também tá vamos vir aqui e vamos passar o o seguinte ó BG color Então esse daqui é o de erro o de erro eu quero passar uma cor escura 
+
+ Tipo um vermelho escuro então votar um FT Colors P Red eu vou dar um pading também para não ficar tudo junto de 10 um alignment vai ser de Center também então FT alignment P Center pro de baixo a gente pode copiar e a gente só muda a cor então cont contrl ctrl v e aqui a gente muda para Green Já que é uma mensagem de sucesso perfeito Caio como que eu vou fazer agora é bem simples Tá vendo a nossa função 
+
+ Cadastrar como é que eu sei se eu conseguir salvar de fato no banco de dados eu posso utilizar um tratamento de exceção do Python que é um try e um except então eu coloco todo esse código aqui dentro de um try E cria um accept accept Então olha conseguir salvar no banco a gente mostra o nosso TXT acerto e desabilita o TXT erro então eu faço o seguinte TXT under erro pon visible vai ser igual a false só para que caso uma vez tenha dado erro a gente já desativa 
+
+ Ele e eu faço TXT underline acerto vai ser ponto visible vai ser igual a true Opa aconteceu algum erro a gente faz a mesma coisa só que inverte essa lógica venho para cá e agora aqui o o TXT erro vai ser true e o TXT acerto vai ser false para nunca aparecer os dois da da do ao mesmo tempo tá então quando eu passo aqui o o TXT erro como false e o TXT acerto como false no except eu garanto que nunca vai ter os dois erros ao mesmo 
+
+ Tempo então imagina que você cadastra uma vez apareceu uma mensagem produto cadastrado com sucesso você vai tentar cadastrar de novo dá erro vai ficar as duas mensagens eu não quero que isso aconteça então por isso eu passo sempre o fals nos dois casos inversos aqui tá com isso acho que nós temos tudo que a gente precisava vamos vir aqui no nosso terminal agora e rodar o nosso código vamos ver se tá funcionando se ficou uma aplicação legalzinha tá sempre vale 
+
+ Lembrar pessoal que obviamente isso aqui não é uma aplicação completa é um só pra gente começar a entender como que funciona o flat como que desenvolve e etc só para ver se vocês gostam ou não do Framework mas tem muita coisa que a gente poderia melhorar nessa aplicação tá então aqui vamos colocar o título do produto eu vou colocar produto um e o preço eu vou colocar 10 vou vir em cadastrar e aqui ah tá ele não mostrou aqui a mensagem porque eu esqueci de 
+
+ Adicionar no page então aqui eu vou adicionar lá no nosso page Ed eu vou adicionar o TXT TXT underline acerto e vou adicionar o TXT underline erro e um vírgula perfeito rodamos o nosso código e agora a gente pode testar produto do cadastrar tá lá produto salve com sucesso a mensagem que a gente queria vamos vamos fingir que deu algum problema no banco de dados o banco de dados estava fora do ar Então exclui o 
+
+ Meu banco de dados então quando eu tentar cadastrar o produto três não vai ter banco de dados para ser cadastrado e ele vai me dar um erro vou forçar com que um erro aconteça ven cadastrar tá lá erro a salvar o produto está viu que não ficou as duas mensagens ao mesmo tempo a mensagem de acerto foi removida quando eu já tinha acontecido um acerto Mas deu erro no próximo a mensagem foi removida e apareceu somente a mensagem de erro então assim ficou uma aplicação simples 
+
+ Tá pessoal que a gente desenvolveu aqui Acho que uns 30 minutinhos mas que já dá pra gente entender bastante da do fluxo da dinâmica aqui do flat tá que é muito importante pra gente conseguir criar as nossas aplicações mobile com essa tecnologia Então se vocês têm interesse Vale lembrar pessoal que a gente já tá finalizando a nossa aula é de aprender conectar o flat criar as nossas aplicações mobile e conectar um backend escrito em Python com Jungle Fast api 
+
+ Etc comenta aqui eu quero para eu trazer um vídeo completo criando uma aplicação não só o frontend como a gente fez hoje não só a interface mas a gente construir a interface e se conectar com o banco de dados e também com a nossa api tudo isso utilizando o Python tá tanto o backend quanto o nosso front end e realizar essa conexão e criar de fato uma aplicação completa o que a gente chama de uma aplicação full stack perfeito galera e se você tem interesse em se tornar um 
+
+ Programador Python conquistar sua primeira vaga como deve Vale lembrar que a lista de espera para Python full que é o nosso curso completo de Python e Jungle o único curso do Brasil que você tem acesso a mais de 630 aulas que você tem acesso a reuniões individuais com professores acesso à análise de código entre alunos e muito mais é a Python full nenhum outro curso do Brasil você encontra principalmente o agendamento ilimitado de reuniões com professores 
+
+ Para tirar todas as suas dúvidas Então é de fato o maior acelerador da sua jornada ruma a sua primeira vaga como deve infelizmente Ness exato momento as inscrições estão fechadas mas entra na lista de espera abaixo para você ser notificado assim que uma nova Turma se abrir certo pessoal então é isso agradeço a paciência e presença de todos vocês um abraço e até a próxima tchau tchau 

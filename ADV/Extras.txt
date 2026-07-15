@@ -1,0 +1,189 @@
+
+<div class="car-grid">
+    {% for cars in cars %}
+      <div class="car-card">
+        {% if car.photo %}
+          <img src="{{ cliente.photo.url }}" alt="{{ cliente.nome }} - {{ cliente.id }}">
+        {% else %}
+          <p>Foto não disponível</p>
+        {% endif %}
+        <h2>{{ car.brand }} {{ car.model }}</h2>
+        <p>{{ car.factory_year }} - R$ {{ car.value }}</p>
+      </div>
+    {% endfor %}
+  </div>
+  
+  
+  
+from formtools.wizard.views import SessionWizardView
+from forms import Enderecamento, Partes, Titulo, Fatos, DoDireito, DaTutela, DaInversãoDoOnusDaProva, DanoMaterial, DanoMoral, Pedidos
+
+class PeticaoWizard(FormWizard):
+    def get_template(self, step):
+        # Define os templates para cada etapa do wizard
+        return 'peticao_step{}.html'.format(step)
+
+    def done(self, form_list, **kwargs):
+        # Processa os dados do formulário final
+        # Retorna um HttpResponseRedirect ou renderiza um template com os resultados
+        pass
+
+
+path('peticao/', PeticaoWizard.as_view([Enderecamento, Partes, Titulo, Fatos, DoDireito, DaTutela, DaInversaoDoOnusDaProva, DanoMaterial, DanoMoral, Pedidos])),
+
+
+
+aiofiles                                 
+aiohttp                                  
+aiosignal                                
+altgraph                                 
+annotated-types                          
+anyio                                    
+arrow                                    
+asttokens                                
+asyncer                                  
+attrs                                    
+beautifulsoup4                           
+bidict                                   
+binaryornot                              
+certifi                                  
+cffi                                     
+chainlit                                 
+chardet                                  
+charset-normalizer                       
+click                                    
+colorama                                 
+comm                                     
+cookiecutter                             
+dataclasses-json                         
+debugpy                                  
+decorator                                
+Deprecated                               
+et-xmlfile                               
+executing                                
+fastapi                                  
+fastapi-socketio                         
+filetype                                 
+flet                                     
+flet-core                                
+flet-runtime                             
+frozenlist                               
+fsspec                                   
+googleapis-common-protos                 
+grpcio                                   
+h11                                      
+httpcore                                 
+httptools                                
+httpx                                    
+idna                                     
+importlib-metadata                       
+ipykernel                                
+ipython                                  
+jedi                                     
+Jinja2                                   
+joblib                                   
+jupyter_client                           
+jupyter_core                             
+Lazify                                   
+literalai                                
+markdown-it-py                           
+MarkupSafe                               
+marshmallow                              
+matplotlib-inline                        
+mdurl                                    
+MouseInfo                                
+multidict                                
+mypy-extensions                          
+nest-asyncio                             
+numpy                                    
+oauthlib                                 
+openpyxl                                 
+opentelemetry-api                        
+opentelemetry-exporter-otlp              
+opentelemetry-exporter-otlp-proto-common 
+opentelemetry-exporter-otlp-proto-grpc   
+opentelemetry-exporter-otlp-proto-http   
+opentelemetry-instrumentation            
+opentelemetry-proto                      
+opentelemetry-sdk                        
+opentelemetry-semantic-conventions       
+outcome                                  
+packaging                                
+pandas                                   
+parso                                    
+pefile                                   
+pillow                                   
+platformdirs                             
+prompt-toolkit                           
+protobuf                                 
+psutil                                   
+pure-eval                                
+pyarrow                                  
+PyAutoGUI                                
+pycparser                                
+pydantic                                 
+pydantic_core                            
+PyGetWindow                              
+Pygments                                 
+pyinstaller                              
+pyinstaller-hooks-contrib                
+PyJWT                                    
+PyMsgBox                                 
+PyPDF2                                   
+pyperclip                                
+pypng                                    
+PyRect                                   
+PyScreeze                                
+PySocks                                  
+python-dateutil                          
+python-dotenv                            
+python-engineio                          
+python-graphql-client                    
+python-multipart                         
+python-slugify                           
+python-socketio                          
+pytweening                               
+pytz                                     
+pywin32                                  
+pywin32-ctypes                           
+PyYAML                                   
+pyzmq                                    
+qrcode                                   
+repath                                   
+requests                                 
+rich                                     
+scikit-learn                             
+scipy                                    
+selenium                                 
+simple-websocket                         
+six                                      
+sniffio                                  
+sortedcontainers                         
+soupsieve                                
+stack-data                               
+starlette                                
+syncer                                   
+text-unidecode                           
+threadpoolctl                            
+tomli                                    
+tornado                                  
+traitlets                                
+trio                                     
+trio-websocket                           
+ttkbootstrap                             
+types-python-dateutil                    
+typing_extensions                        
+typing-inspect                           
+tzdata                                   
+uptrace                                  
+urllib3                                  
+uvicorn                                  
+watchdog                                 
+watchfiles                               
+wcwidth                                  
+webdriver-manager                        
+websockets                               
+wrapt                                    
+wsproto                                  
+yarl                                     
+zipp                           

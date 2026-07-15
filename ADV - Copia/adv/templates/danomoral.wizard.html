@@ -1,0 +1,8 @@
+<!-- peticao_step1.html -->
+<form method="post">
+    {% csrf_token %}
+    {{ wizard.management_form }}
+    {{ form }}
+    <button type="submit">Próximo</button>
+  </form>
+  
